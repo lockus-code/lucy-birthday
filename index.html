@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feliz cumpleaños, Lucy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Nunito:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1647;--violet:#4b2a8a;--coral:#ff6b4a;--gold:#f6c453;--cream:#fff8ef;--rose:#ffd9d0}
+*{box-sizing:border-box;margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--cream) radial-gradient(#e9d9c4 1px,transparent 1.2px) 0 0/22px 22px;line-height:1.6;overflow-x:hidden}
+h1,h2{font-family:'Playfair Display',serif}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;text-align:center;padding:72px 20px 56px;color:#fff;background:radial-gradient(circle at 20% 10%,#7b4fd0 0,transparent 45%),radial-gradient(circle at 85% 90%,#ff6b4a88 0,transparent 40%),linear-gradient(160deg,#2a1647,#4b2a8a)}
+.hero small{letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700;font-size:.8rem}
+.hero h1{font-size:clamp(2.4rem,8vw,5rem);line-height:1.05;margin:14px 0 10px;font-weight:800}
+.hero h1 em{color:var(--gold);font-style:italic;font-weight:600}
+.hero p{max-width:560px;margin:0 auto 26px;opacity:.92;font-size:1.1rem}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 1rem Nunito;padding:14px 28px;border-radius:999px;background:var(--gold);color:var(--ink);box-shadow:0 6px 0 #c99a2a;transition:transform .15s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c99a2a}
+.hero .portrait{width:min(230px,56vw);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 25%;border:6px solid var(--gold);box-shadow:0 0 0 10px #ffffff22,0 20px 50px #0006;margin-bottom:22px;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:50}
+</style>
+<header class="hero">
+  <div class="balloons" id="bl"></div>
+  <img class="portrait" id="pt" src="img/g2.jpg" alt="Lucy Vásquez">
+  <div><small>17 de diciembre</small></div>
+  <h1>¡Feliz cumpleaños,<br><em>Lucy Vásquez!</em></h1>
+  <div class="rot" id="rot"></div>
+  <p>Hoy te toca a ti recibir. Hice este rincón con las fotos de nuestras sesiones, porque cada una guarda algo que me enseñaste.</p>
+  <div class="cake" id="cake" title="Sopla la vela">
+    <svg viewBox="0 0 140 130" width="150" aria-label="Torta con una vela">
+      <g id="flame"><ellipse cx="70" cy="22" rx="7" ry="13" fill="#ffb02e"/><ellipse cx="70" cy="26" rx="3.5" ry="7" fill="#fff3a8"/></g>
+      <rect x="67" y="34" width="6" height="26" rx="2" fill="#ff6b4a"/><rect x="67" y="34" width="6" height="6" fill="#fff"/>
+      <rect x="25" y="60" width="90" height="26" rx="6" fill="#fff"/>
+      <path d="M25 66q11 12 22 0t22 0 22 0 22 0 22 0v-0 6H25z" fill="#ffd9d0"/>
+      <rect x="15" y="84" width="110" height="34" rx="8" fill="#8a4fd0"/>
+      <path d="M15 92q13 12 27 0t27 0 27 0 27 0 2 0v-4H15z" fill="#fff"/>
+      <circle cx="40" cy="106" r="4" fill="#f6c453"/><circle cx="70" cy="108" r="4" fill="#ff6b4a"/><circle cx="100" cy="106" r="4" fill="#f6c453"/>
+    </svg>
+    <small id="cakeMsg">Toca la torta y pide un deseo 🕯️</small>
+  </div>
+  <button class="btn" id="boom">🎉 Celebremos</button>
+</header>
+<canvas id="conf"></canvas>
+<style>
+.hero{overflow:hidden}.hero>*{position:relative;z-index:1}
+.cake{cursor:pointer;margin:0 auto 22px;width:max-content;max-width:100%}.cake small{display:block;color:var(--gold);font:600 1.3rem Caveat,cursive;margin-top:2px}.cake svg{filter:drop-shadow(0 10px 14px #0006);animation:float 4s ease-in-out infinite}
+#flame{transform-origin:70px 34px;animation:flick .35s ease-in-out infinite alternate}#flame.off{display:none}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.92,1.1) rotate(3deg)}}
+.balloons{position:absolute!important;inset:0;z-index:0!important;pointer-events:none}
+.balloons i{position:absolute;bottom:-80px;font-style:normal;font-size:var(--s,2.4rem);left:var(--x);animation:rise var(--d,12s) linear var(--w,0s) infinite;opacity:.85}
+@keyframes rise{to{transform:translateY(-110vh) translateX(var(--dx,20px)) rotate(12deg)}}
+.band{background:var(--gold);color:var(--ink);overflow:hidden;white-space:nowrap;transform:rotate(-1deg);margin:-14px -10px 0;position:relative;z-index:2;box-shadow:0 6px 16px #0003}
+.band div{display:inline-block;padding:12px 0;font:800 1.2rem 'Playfair Display',serif;animation:slide 22s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(34px) rotate(var(--r,0deg));transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:rotate(var(--r,0deg))}
+.pol.rv.in:hover{transform:rotate(0) scale(1.05)}
+.pol{cursor:zoom-in}
+.note{animation:wob 4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(1.5deg) scale(1.02)}}
+.hero h1 em{display:inline-block;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.card{transition:transform .25s}.card:hover{transform:translateY(-8px) rotate(0)}
+#lb{position:fixed;inset:0;background:#1a0d30ee;display:none;align-items:center;justify-content:center;z-index:100;padding:20px;cursor:zoom-out;flex-direction:column}
+#lb.on{display:flex}#lb img{max-width:94vw;max-height:80vh;border-radius:8px;box-shadow:0 20px 60px #000a;animation:pop .35s}
+#lb p{color:#fff;font:600 1.6rem Caveat,cursive;margin-top:14px}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.b2{background:var(--coral);color:#fff;transform:rotate(1deg);margin-top:-14px}.b2 div{animation-direction:reverse;animation-duration:30s}
+.rot{font:600 1.7rem Caveat,cursive;color:var(--gold);min-height:2.2rem;margin:-10px 0 18px}.rot::after{content:'|';animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.heart{position:fixed;z-index:60;pointer-events:none;font-size:1.6rem;animation:hup 1.4s ease-out forwards}
+@keyframes hup{to{transform:translate(var(--hx),-140px) scale(1.5);opacity:0}}
+.pol{transition:transform .15s,box-shadow .3s}
+</style>
+<div class="band b2" aria-hidden="true"><div id="mq2"></div></div>
+<div id="lb"><img alt=""><p></p></div>
+
+<style>
+.wrap{max-width:1100px;margin:0 auto;padding:64px 20px}
+.wrap h2{font-size:clamp(1.8rem,5vw,2.8rem);text-align:center;color:var(--violet)}
+.sub{text-align:center;color:#6b5a85;margin:6px 0 40px}
+.collage{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;align-items:start}
+.pol{background:#fff;padding:10px 10px 12px;border-radius:6px;box-shadow:0 10px 28px #2a164730;transition:transform .3s,box-shadow .3s;transform:rotate(var(--r,0deg))}
+.pol:hover{transform:rotate(0) scale(1.05);z-index:3;box-shadow:0 18px 40px #2a164755}
+.pol img{display:block;width:100%;border-radius:3px;object-fit:cover}
+.pol{position:relative}
+.pol::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:#f6c45399;transform:rotate(var(--t,-3deg));box-shadow:0 1px 3px #0002}
+.p2{--t:4deg}.p4{--t:-5deg}.p5{--t:3deg}
+.pol span{display:block;text-align:center;font:600 1.25rem Caveat,cursive;margin-top:8px;color:var(--violet)}
+.p1{grid-column:1/4;--r:-2deg}.p1 img{aspect-ratio:4/3;object-position:50% 25%}
+.p2{grid-column:4/7;--r:2deg;margin-top:26px}.p2 img{aspect-ratio:4/3}
+.p3{grid-column:1/3;--r:1.5deg}.p3 img{aspect-ratio:1;object-position:50% 20%}
+.p4{grid-column:3/5;--r:-1.5deg;margin-top:20px}.p4 img{aspect-ratio:1}
+.p5{grid-column:5/7;--r:2.5deg}.p5 img{aspect-ratio:1;object-position:50% 25%}
+.p6{grid-column:2/6;--r:-1deg}.p6 img{aspect-ratio:21/9}
+@media(max-width:700px){.collage{grid-template-columns:1fr 1fr;gap:16px}.p1,.p2,.p6{grid-column:1/3}.p3,.p4,.p5{grid-column:auto}.p5{grid-column:1/3}}
+</style>
+<main class="wrap">
+  <h2>Nuestros momentos</h2>
+  <p class="sub">Pantallas chiquitas, aprendizajes enormes.</p>
+  <div class="collage">
+    <figure class="pol p1"><img src="img/b.jpg" alt="Lucy en una sesión de Mentoring 360°"><span>Mentoring 360° 💜</span></figure>
+    <figure class="pol p2"><img src="img/c.jpg" alt="Lucy durante una conversación de mentoría"><span>Cada charla me dejó algo</span></figure>
+    <figure class="pol p3"><img src="img/a2.jpg" alt="Lucy sonriendo durante una sesión"><span>Tu sonrisa lo dice todo</span></figure>
+    <figure class="pol p4"><img src="img/d.jpg" alt="Lucy sonriendo con fondo de playa"><span>Con la mejor energía ☀️</span></figure>
+    <figure class="pol p5"><img src="img/f3.jpg" alt="Leonardo sonriendo en una sesión de mentoría"><span>Aprendiz agradecido</span></figure>
+    <figure class="pol p6"><img src="img/e.jpg" alt="Lucy y Leonardo en videollamada"><span>Juntos, aprendiendo a distancia</span></figure>
+  </div>
+</main>
+
+<section class="quote">
+  <div class="note">
+    <q>¡Equivócate rápido!</q>
+    
+  </div>
+</section>
+<style>
+.quote{text-align:center;padding:30px 20px 70px}
+.note{display:inline-block;max-width:560px;background:#fff3a8;padding:34px 36px 30px;transform:rotate(-2deg);box-shadow:0 14px 30px #2a164730;border-radius:3px;position:relative}
+.note::after{content:"";position:absolute;top:-14px;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:var(--coral);box-shadow:0 3px 5px #0004}
+.note small{font:700 .8rem Nunito;letter-spacing:.2em;text-transform:uppercase;color:#8a6d00}
+.note q{display:block;font:600 clamp(2.4rem,8vw,3.8rem)/1.05 Caveat,cursive;color:var(--violet);margin:8px 0;quotes:none}
+.note p{font:600 1.35rem Caveat,cursive;color:#5a4a00}
+.card.big{padding:34px 24px}.card.big b{font-size:3rem;display:block;animation:float 3.5s ease-in-out infinite}.card.big h3{font-size:1.55rem;line-height:1.2;margin-bottom:10px}.card.big:nth-child(2) b{animation-delay:-.8s}.card.big:nth-child(3) b{animation-delay:-1.6s}.card.big:nth-child(4) b{animation-delay:-2.4s}
+.card:nth-child(odd){transform:rotate(-1.2deg)}.card:nth-child(even){transform:rotate(1.2deg)}
+.vals{background:linear-gradient(180deg,var(--rose),var(--cream))}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:#fff;border-radius:18px;padding:26px 22px;box-shadow:0 8px 24px #2a164718;text-align:center}
+.card b{display:block;font-size:2rem;margin-bottom:6px}
+.card h3{font-family:'Playfair Display',serif;color:var(--violet);margin-bottom:6px}
+</style>
+<section class="vals"><div class="wrap">
+  <h2>Gracias, de corazón</h2>
+  <p class="sub">Por todo lo que no cabe en una sola tarjeta</p>
+  <div class="cards">
+    <div class="card big"><b>⏳</b><h3>Gracias por tu tiempo</h3><p>Lo más valioso que se puede regalar, y me lo diste en cada sesión.</p></div>
+    <div class="card big"><b>🤝</b><h3>Gracias por compartir conmigo</h3><p>Tu experiencia, tus aprendizajes y tu manera de ver las cosas.</p></div>
+    <div class="card big"><b>🌟</b><h3>Gracias por ser un gran ejemplo</h3><p>Me muestras que se puede exigir con firmeza y liderar con humildad.</p></div>
+    <div class="card big"><b>💬</b><h3>Gracias por tus mensajes</h3><p>Siempre llegaron justo cuando hacían falta.</p></div>
+  </div>
+</div></section>
+
+<style>
+.letter{max-width:720px;margin:0 auto;background:#fff;border-radius:6px;padding:44px 38px;box-shadow:0 16px 40px #2a164730;border-top:8px solid var(--coral);position:relative}
+.letter p{margin-bottom:14px;font:600 1.5rem/1.35 Caveat,cursive}
+.letter strong{color:var(--coral)}
+.sign{font:600 2rem Caveat,cursive;color:var(--violet);margin-top:20px}
+footer{text-align:center;padding:20px 20px 60px}.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:6px}.orn i{width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}.orn span{animation:beat 1.4s ease-in-out infinite;display:inline-block}@keyframes beat{50%{transform:scale(1.3)}}footer p{font:600 1.1rem "Playfair Display",serif;font-style:italic;color:#8a76a8;letter-spacing:.08em}footer b{font:600 2rem Caveat,cursive;font-style:normal;letter-spacing:0;background:linear-gradient(90deg,var(--violet),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 4px}
+</style>
+<section class="wrap">
+  <h2>Un mensaje para ti</h2>
+  <p class="sub">&nbsp;</p>
+  <div class="letter">
+    <p>Querida Lucy:</p>
+    <p>No quise dejar pasar tu cumpleaños con un mensaje cualquiera. Mientras armaba esta página fui repasando nuestras sesiones y me di cuenta de lo más valioso que me has dado: tu tiempo. Tiempo para escucharme, para orientarme y para aconsejarme, siempre de forma directa, sin rodeos.</p>
+    <p>Y claro, me quedo con tu gran mensaje: <strong>«equívocate rápido»</strong>, jejeje. Me enseñaste a perderle el miedo al error, a probar, a corregir y a seguir. Qué liberador es eso.</p>
+    <p>Más que consejos, me diste confianza. Y eso, cuando uno está construyendo su camino, vale muchísimo.</p>
+    <p>Que este nuevo año de vida te devuelva todo lo bueno que repartes: salud, tranquilidad, tiempo para ti y la alegría de saber que dejas huella en cada persona que acompañas. Yo soy una de ellas, y estoy muy agradecido.</p>
+    <p><strong>¡Feliz cumpleaños, Lucy!</strong> 🎂💜</p>
+    <div class="sign">Con toda mi gratitud, Leonardo</div>
+  </div>
+</section>
+<footer><div class="orn"><i></i><span>💜</span><i></i></div><p>creado por <b>Leito</b></p></footer>
+
+<script>
+const c=document.getElementById('conf'),x=c.getContext('2d');let P=[],run=false;
+function fit(){c.width=innerWidth;c.height=innerHeight}fit();addEventListener('resize',fit);
+function boom(){const cols=['#ff6b4a','#f6c453','#7b4fd0','#fff','#ffd9d0'];
+ for(let i=0;i<180;i++)P.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*14-4,s:4+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%5],l:200+Math.random()*80});
+ if(!run){run=true;loop()}}
+function loop(){x.clearRect(0,0,c.width,c.height);
+ P=P.filter(p=>p.l>0);
+ for(const p of P){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;p.l--;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.min(1,p.l/60);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}
+ if(P.length)requestAnimationFrame(loop);else run=false}
+const $=s=>document.querySelector(s);
+$('#cake').addEventListener('click',()=>{const f=$('#flame'),m=$('#cakeMsg');if(f.classList.toggle('off')){m.textContent='¡Deseo pedido! Que se cumpla todo 💜';boom()}else m.textContent='Toca la torta y pide un deseo 🕯️'});
+$('#mq2').innerHTML=('💜 Mentora &nbsp; 🌟 Guía &nbsp; 🤝 Ejemplo &nbsp; 🎁 Hoy es tu día &nbsp; ').repeat(10);
+(()=>{const w=['Gracias por tu tiempo','Gracias por tus consejos','Gracias por enseñarme a equivocarme rápido','Gracias por compartir conmigo','Gracias por ser un gran ejemplo','Gracias por tus mensajes','¡Que lo celebres a lo grande!'];let i=0,j=0,d=0;const el=$('#rot');
+ (function t(){const f=w[i];j+=d?-1:1;el.textContent=f.slice(0,j);let ms=d?35:70;if(!d&&j===f.length){d=1;ms=1600}else if(d&&j===0){d=0;i=(i+1)%w.length;ms=400}setTimeout(t,ms)})()})();
+addEventListener('pointerdown',e=>{for(let k=0;k<5;k++){const h=document.createElement('span');h.className='heart';h.textContent=['💜','💛','🧡','✨','🎈'][k];h.style.left=e.clientX-10+'px';h.style.top=e.clientY-10+'px';h.style.setProperty('--hx',(k-2)*26+'px');document.body.appendChild(h);setTimeout(()=>h.remove(),1500)}});
+document.querySelectorAll('.pol').forEach(p=>{p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.transform=`perspective(700px) rotateY(${x*14}deg) rotateX(${-y*14}deg) scale(1.04)`});p.addEventListener('pointerleave',()=>p.style.transform='')});
+['🎈','🎈','🎉','💜','🎈','⭐','🎈','💛','🎈'].forEach((e,i)=>{const b=document.createElement('i');b.textContent=e;
+ b.style.cssText=`--x:${5+i*11}%;--d:${9+(i*7)%6}s;--w:${-i*1.6}s;--s:${1.6+(i%3)*.7}rem;--dx:${(i%2?-1:1)*30}px`;$('#bl').appendChild(b)});
+document.querySelectorAll('.pol,.card,.note,.letter,.wrap h2,.sub').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%3)*.12+'s'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const lb=$('#lb');document.querySelectorAll('.pol').forEach(p=>p.addEventListener('click',()=>{lb.querySelector('img').src=p.querySelector('img').src;lb.querySelector('p').textContent=p.querySelector('span').textContent;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));addEventListener('keydown',e=>e.key==='Escape'&&lb.classList.remove('on'));
+setTimeout(boom,700);
+document.getElementById('boom').addEventListener('click',()=>boom());
+</script>
+</body>
+</html>
